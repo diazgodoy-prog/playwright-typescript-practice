@@ -5,7 +5,7 @@
  * Los textos y precios del equipo están en index.html (para que Google los lea).
  * Aquí solo va lo que no se ve en la página.
  * ===================================================================== */
-const WHATSAPP_NUMBER = ''; // ej: '56912345678' (vacío = WhatsApp elige el contacto)
+const WHATSAPP_NUMBER = '56987429762'; // código de país + número, sin + ni espacios
 const IVA = 0.19;
 const GALLERY = ['open', 'closed', 'front', 'side'];
 

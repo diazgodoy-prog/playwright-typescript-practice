@@ -38,8 +38,13 @@ test.describe('SEO - página de arriendo', () => {
   });
 
   test('vista previa para redes y canonical', async ({ page }) => {
-    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', /^https:\/\//);
+    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', 'https://astudilloingenieria.cl/');
     await expect(page.locator('meta[property="og:image"]')).toHaveAttribute('content', /og-image\.png$/);
+  });
+
+  test('los botones de WhatsApp apuntan al número de la empresa', async ({ page }) => {
+    await expect(page.getByTestId('whatsapp')).toHaveAttribute('href', /^https:\/\/wa\.me\/56987429762\?/);
+    await expect(page.getByTestId('footer-phone')).toHaveAttribute('href', 'https://wa.me/56987429762');
   });
 
   test('robots.txt, sitemap.xml e imagen están disponibles', async ({ request }) => {

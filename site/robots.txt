@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /server.js
 
-Sitemap: https://diazgodoy-prog.github.io/playwright-typescript-practice/sitemap.xml
+Sitemap: https://astudilloingenieria.cl/sitemap.xml
