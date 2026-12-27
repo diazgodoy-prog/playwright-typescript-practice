@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="es-CL"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Editar disponibilidad | Astudillo Ingeniería</title><meta name="description" content="Agrega o quita fechas. Luego descarga el archivo y reemplaza disponibilidad.js en la carpeta del sitio. Si ya tienes una versión publicada, actualiza…">
+<meta name="robots" content="noindex, nofollow">
+<link rel="stylesheet" href="estilos.css"></head>
+<body><main><section class="wrap">
+<h1>Editar disponibilidad</h1>
+<p>Agrega o quita fechas. Luego descarga el archivo y reemplaza <strong>disponibilidad.js</strong> en la carpeta del sitio. Si ya tienes una versión publicada, actualiza ese archivo también allí.</p>
+<form id="editor-fechas"><label>Fecha <input type="date" name="fecha" required></label> <button type="submit">Agregar</button></form>
+<ul id="fechas-editables"></ul>
+<p id="estado-fechas" role="status"></p>
+<button class="button" type="button" id="descargar-fechas">Descargar disponibilidad.js</button>
+</section></main>
+<script src="disponibilidad.js"></script>
+<script src="editar-disponibilidad.js"></script>
+</body></html>

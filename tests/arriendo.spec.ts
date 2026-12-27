@@ -59,17 +59,29 @@ test.describe('Página de arriendo - Megger VLF Sinus 62kV', () => {
     await expect(productPage.cartCount).toHaveText('0');
   });
 
-  test('el menú despliega categorías y busca equipos', async ({ page }) => {
-    await productPage.menuToggle.click();
-    await expect(productPage.menu).toBeVisible();
+  test('el menú Mediciones despliega los servicios con íconos', async () => {
+    await expect(productPage.mainNav.getByRole('link', { name: 'Arriendo de equipos' })).toHaveAttribute('aria-current', 'page');
 
-    const pruebas = page.getByTestId('category').filter({ hasText: 'Pruebas Eléctricas' });
-    await pruebas.click();
-    await expect(pruebas).toHaveAttribute('aria-expanded', 'true');
-    await expect(page.getByRole('link', { name: 'Megóhmetros' })).toBeVisible();
+    await productPage.openMenu(productPage.medicionesMenu);
+    await expect(productPage.medicionesMenu).toHaveAttribute('open', '');
+    const vlf = productPage.medicionesMenu.getByRole('link', { name: 'Ensayos VLF en media tensión' });
+    await expect(vlf).toBeVisible();
+    await expect(vlf.locator('img')).toHaveAttribute('src', 'iconos/ensayos-vlf.webp');
+  });
 
-    await productPage.searchInput.fill('megóhmetro');
-    await productPage.searchButton.click();
-    await expect(productPage.searchResults).toHaveCount(2);
+  test('abrir un menú cierra el otro', async () => {
+    await productPage.openMenu(productPage.proyectosMenu);
+    await expect(productPage.proyectosMenu).toHaveAttribute('open', '');
+    await productPage.openMenu(productPage.medicionesMenu);
+    await expect(productPage.medicionesMenu).toHaveAttribute('open', '');
+    await expect(productPage.proyectosMenu).not.toHaveAttribute('open', '');
+  });
+
+  test('los íconos y el logo cargan', async ({ page, request }) => {
+    const sources = await page.locator('header img').evaluateAll((imgs) => imgs.map((i) => i.getAttribute('src')));
+    expect(sources.length).toBeGreaterThan(10);
+    for (const src of new Set(sources)) {
+      expect((await request.get('/' + src)).status(), src!).toBe(200);
+    }
   });
 });

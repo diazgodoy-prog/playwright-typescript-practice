@@ -17,11 +17,9 @@ export class ProductPage {
   readonly galleryMain: Locator;
   readonly galleryThumbs: Locator;
   readonly relatedCards: Locator;
-  readonly menuToggle: Locator;
-  readonly menu: Locator;
-  readonly searchInput: Locator;
-  readonly searchButton: Locator;
-  readonly searchResults: Locator;
+  readonly mainNav: Locator;
+  readonly proyectosMenu: Locator;
+  readonly medicionesMenu: Locator;
   readonly quoteDrawer: Locator;
   readonly quoteItems: Locator;
   readonly quoteNet: Locator;
@@ -44,11 +42,9 @@ export class ProductPage {
     this.galleryMain = page.getByTestId('gallery-main');
     this.galleryThumbs = page.getByTestId('gallery-thumb');
     this.relatedCards = page.getByTestId('related-card');
-    this.menuToggle = page.getByTestId('menu-toggle');
-    this.menu = page.getByTestId('menu');
-    this.searchInput = page.getByTestId('search-input');
-    this.searchButton = page.getByTestId('search-button');
-    this.searchResults = page.getByTestId('search-result');
+    this.mainNav = page.getByTestId('main-nav');
+    this.proyectosMenu = page.getByTestId('menu-proyectos');
+    this.medicionesMenu = page.getByTestId('menu-mediciones');
     this.quoteDrawer = page.getByTestId('quote-drawer');
     this.quoteItems = page.getByTestId('quote-item');
     this.quoteNet = page.getByTestId('quote-net');
@@ -56,7 +52,7 @@ export class ProductPage {
   }
 
   async goto() {
-    await this.page.goto('/');
+    await this.page.goto('/megger-vlf-sinus-62kv.html');
   }
 
   async setDays(days: number) {
@@ -75,9 +71,7 @@ export class ProductPage {
     await this.quoteDrawer.evaluate((el) => Promise.all(el.getAnimations().map((a) => a.finished)));
   }
 
-  async search(text: string) {
-    await this.menuToggle.click();
-    await this.searchInput.fill(text);
-    await this.searchButton.click();
+  async openMenu(menu: Locator) {
+    await menu.locator('summary').click();
   }
 }

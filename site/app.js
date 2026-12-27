@@ -5,7 +5,7 @@
  * Los textos y precios del equipo están en index.html (para que Google los lea).
  * Aquí solo va lo que no se ve en la página.
  * ===================================================================== */
-const WHATSAPP_NUMBER = ''; // ej: '56912345678' (vacío = WhatsApp elige el contacto)
+const WHATSAPP_NUMBER = '56987429762'; // código de país + número, sin + ni espacios
 const IVA = 0.19;
 const GALLERY = ['open', 'closed', 'front', 'side'];
 
@@ -82,7 +82,6 @@ const SVG = {
 const $ = (sel, ctx = document) => ctx.querySelector(sel);
 const clp = (n) => '$' + new Intl.NumberFormat('es-CL').format(Math.round(n));
 const clampDays = (v) => Math.min(365, Math.max(1, parseInt(v, 10) || 1));
-const chevron = '<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path fill="currentColor" d="m6 9 6 6 6-6-1.4-1.4L12 12.2 7.4 7.6z"/></svg>';
 const escapeHtml = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
 const storage = {
@@ -160,43 +159,6 @@ function bindRelated() {
   RELATED.forEach((p) => {
     $('.prod-card__img', p.card).innerHTML = SVG[p.img] || '';
     $('[data-test="related-add"]', p.card).addEventListener('click', () => addToQuote(p, 1));
-  });
-}
-
-/* =====================================================================
- * Menú, categorías y búsqueda
- * ===================================================================== */
-function bindMenu() {
-  const toggle = $('[data-test="menu-toggle"]');
-  const menu = $('[data-test="menu"]');
-
-  toggle.addEventListener('click', () => {
-    const open = toggle.getAttribute('aria-expanded') !== 'true';
-    toggle.setAttribute('aria-expanded', String(open));
-    toggle.setAttribute('aria-label', open ? 'Cerrar menú' : 'Abrir menú');
-    menu.hidden = !open;
-    if (open) $('[data-test="search-input"]').focus();
-  });
-
-  document.querySelectorAll('.category__btn').forEach((btn) => btn.insertAdjacentHTML('beforeend', chevron));
-  $('[data-test="categories"]').addEventListener('click', (e) => {
-    const btn = e.target.closest('.category__btn');
-    if (!btn) return;
-    const open = btn.getAttribute('aria-expanded') !== 'true';
-    btn.setAttribute('aria-expanded', String(open));
-    document.getElementById(btn.getAttribute('aria-controls')).hidden = !open;
-  });
-
-  $('[data-test="search-form"]').addEventListener('submit', (e) => {
-    e.preventDefault();
-    const q = $('[data-test="search-input"]').value.trim().toLowerCase();
-    const list = $('[data-test="search-results"]');
-    if (!q) { list.hidden = true; return; }
-    const hits = [PRODUCT, ...RELATED].filter((p) => p.name.toLowerCase().includes(q));
-    list.innerHTML = hits.length
-      ? hits.map((p) => `<li data-test="search-result"><div class="result"><span>${escapeHtml(p.name)}</span><span class="price">${clp(p.pricePerDay)}/día</span></div></li>`).join('')
-      : `<li data-test="search-empty">No encontramos equipos para “${escapeHtml(q)}”.</li>`;
-    list.hidden = false;
   });
 }
 
@@ -289,6 +251,5 @@ function bindQuote() {
 updateTotal();
 renderGallery();
 bindRelated();
-bindMenu();
 bindQuote();
 renderQuote();

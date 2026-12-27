@@ -1,12 +1,24 @@
-# Página de arriendo de equipos
+# Sitio web Astudillo Ingeniería
 
-Página de producto para arriendo de equipos (ejemplo: Megger VLF Sinus 62kV), hecha con HTML, CSS y JavaScript sin dependencias.
+Sitio estático (HTML, CSS y JavaScript sin dependencias) para https://astudilloingenieria.cl/.
+
+## Estructura
+
+- `index.html`: inicio.
+- `nosotros.html`, `servicios.html`, `servicio-*.html`: proyectos.
+- `mediciones.html` y páginas de cada medición (`ensayos-vlf.html`, `termografia.html`, …).
+- `arriendo.html`: catálogo de arriendo (buscador en `arriendo.js`).
+- `megger-vlf-sinus-62kv.html`: ficha del Megger VLF con galería, cálculo por días y cotización por WhatsApp (`app.js`, `styles.css`).
+- `contacto.html`: formulario que abre el correo (`contacto.js`, fechas en `disponibilidad.js`).
+- `descargas.html` y `entrega-*.html`: búsqueda de entregas de **prueba** con PDFs de muestra (`muestras/`).
+- `editar-disponibilidad.html`: herramienta interna para generar `disponibilidad.js` (no se indexa).
+- Estilos generales en `estilos.css`, menús en `menu.js`, íconos en `iconos/`.
 
 ## Ver la página
 
 ```bash
 npm start
-# abre http://localhost:3000
+# abre http://localhost:3000 (inicio) o http://localhost:3000/megger-vlf-sinus-62kv.html
 ```
 
 ## Qué incluye
@@ -24,8 +36,8 @@ npm start
 
 - **Textos y precios** del equipo y de los complementarios: directo en `index.html` (así Google los lee).
   Los precios que usa la cotización están en los atributos `data-price-per-day` y `data-guarantee`.
-- **Nombre de la empresa** ("MaaoRent"): búscalo y reemplázalo en `index.html`, `og-image.png` y `favicon.svg`.
-- `WHATSAPP_NUMBER` en `app.js`: tu número (ej. `56912345678`).
+- **Nombre de la empresa** ("Astudillo Ingeniería"): está en `index.html` y en `og-image.png`.
+- `WHATSAPP_NUMBER` en `app.js`: número de WhatsApp (también en los enlaces `wa.me` de `index.html`).
 - `SVG` en `app.js`: ilustraciones de ejemplo; reemplázalas por fotos reales.
 - Colores y tipografías: variables en `:root` de `styles.css`.
 
@@ -38,8 +50,7 @@ Ya incluido:
 - Secciones "¿Para qué se usa?" y "Preguntas frecuentes".
 - Vista previa al compartir (`og-image.png`), `favicon.svg`, `robots.txt` y `sitemap.xml`.
 
-Cuando tengas dominio propio, reemplaza `https://diazgodoy-prog.github.io/playwright-typescript-practice/`
-por tu dominio en `index.html`, `robots.txt` y `sitemap.xml`.
+El dominio es `https://astudilloingenieria.cl/` (en `index.html`, `robots.txt` y `sitemap.xml`).
 
 Pasos fuera del código:
 1. Registrar el sitio en Google Search Console y enviar `sitemap.xml`.
@@ -50,7 +61,12 @@ Pasos fuera del código:
 
 El workflow `.github/workflows/pages.yml` publica la carpeta `site/` cada vez que hay cambios en `main`.
 Solo una vez: en GitHub ve a **Settings → Pages → Build and deployment → Source** y elige **GitHub Actions**.
-La página queda en `https://diazgodoy-prog.github.io/playwright-typescript-practice/`.
+La página queda en `https://astudilloingenieria.cl/` una vez configurado el dominio:
+
+1. DNS del dominio (por ejemplo en Cloudflare): registros `A` de `@` a `185.199.108.153`, `185.199.109.153`,
+   `185.199.110.153` y `185.199.111.153`, y `CNAME` de `www` a `diazgodoy-prog.github.io`.
+2. En NIC Chile, poner los servidores de nombres que entregue el proveedor de DNS.
+3. En GitHub: **Settings → Pages → Custom domain** = `astudilloingenieria.cl`, guardar y activar **Enforce HTTPS**.
 
 ## Tests
 

@@ -1,5 +1,8 @@
 User-agent: *
 Allow: /
-Disallow: /server.js
+Disallow: /editar-disponibilidad.html
+Disallow: /entrega-vlf.html
+Disallow: /entrega-planos.html
+Disallow: /muestras/
 
-Sitemap: https://diazgodoy-prog.github.io/playwright-typescript-practice/sitemap.xml
+Sitemap: https://astudilloingenieria.cl/sitemap.xml

@@ -25,9 +25,8 @@ jobs:
       - uses: actions/checkout@v4
       - name: Preparar archivos públicos
         run: |
-          mkdir public
-          cp site/*.html site/*.css site/*.js site/*.svg site/*.png site/robots.txt site/sitemap.xml public/
-          rm -f public/server.js
+          cp -r site public
+          rm -f public/server.js public/README.md
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
