@@ -35,6 +35,7 @@ test.describe('SEO - página de arriendo', () => {
 
     const business = data['@graph'].find((n: { '@type': string }) => n['@type'] === 'LocalBusiness');
     expect(business.address.addressLocality).toBe('Calama');
+    expect(business.email).toBe('contacto@astudilloingenieria.cl');
   });
 
   test('vista previa para redes y canonical', async ({ page }) => {
@@ -42,9 +43,10 @@ test.describe('SEO - página de arriendo', () => {
     await expect(page.locator('meta[property="og:image"]')).toHaveAttribute('content', /og-image\.png$/);
   });
 
-  test('los botones de WhatsApp apuntan al número de la empresa', async ({ page }) => {
+  test('los datos de contacto apuntan al WhatsApp y correo de la empresa', async ({ page }) => {
     await expect(page.getByTestId('whatsapp')).toHaveAttribute('href', /^https:\/\/wa\.me\/56987429762\?/);
     await expect(page.getByTestId('footer-phone')).toHaveAttribute('href', 'https://wa.me/56987429762');
+    await expect(page.getByTestId('footer-email')).toHaveAttribute('href', 'mailto:contacto@astudilloingenieria.cl');
   });
 
   test('robots.txt, sitemap.xml e imagen están disponibles', async ({ request }) => {
