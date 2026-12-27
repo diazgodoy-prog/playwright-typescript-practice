@@ -63,7 +63,7 @@
           </div>
           <div>
             <dt><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H5a2 2 0 0 0-2 2 16 16 0 0 0 16 16 2 2 0 0 0 2-2v-3l-5-2-2 2a11 11 0 0 1-6-6l2-2z"/></svg> Teléfono y WhatsApp</dt>
-            <dd><a href="tel:+56987429762">+56 9 8742 9762</a></dd>
+            <dd><a href="tel:+56987429762">+56 9 8742 9762</a> · <a href="https://wa.me/56987429762" target="_blank" rel="noopener">Abrir WhatsApp</a></dd>
           </div>
           <div>
             <dt>Cobertura</dt>
@@ -107,9 +107,16 @@
         <p id="fecha-ayuda">Puedes proponer una fecha. La confirmaremos al coordinar el servicio.</p>
         <ul id="fechas-disponibles" aria-label="Fechas habilitadas" hidden></ul>
         <label>Mensaje <textarea name="mensaje" rows="5" maxlength="1500" required aria-describedby="contact-help"></textarea></label>
-        <p id="contact-help">Cuéntanos qué necesitas y para cuándo. Se abrirá tu aplicación de correo para revisar el mensaje, adjuntar archivos y enviarlo.</p>
-        <button class="button" type="submit">Enviar mensaje</button>
-        <noscript><p>Con JavaScript desactivado, usa el enlace de correo en los datos de contacto.</p></noscript>
+        <p id="contact-help">Cuéntanos qué necesitas y para cuándo. Elige cómo enviarlo: por WhatsApp te respondemos más rápido; por correo puedes adjuntar planos o fotos.</p>
+        <div class="contact-send">
+          <button class="button button-whatsapp" type="submit" value="whatsapp" data-test="send-whatsapp">Enviar por WhatsApp</button>
+          <button class="button button-secondary" type="submit" value="correo" data-test="send-email">Enviar por correo</button>
+        </div>
+        <div class="contact-result" id="contact-result" role="status" aria-live="polite" data-test="contact-result" hidden>
+          <p id="contact-result-text"></p>
+          <button class="button button-secondary" type="button" id="copy-message" data-test="copy-message">Copiar mensaje</button>
+        </div>
+        <noscript><p>Con JavaScript desactivado, escríbenos al correo o al WhatsApp de los datos de contacto.</p></noscript>
       </form>
     </div>
   </section>

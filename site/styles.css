@@ -242,3 +242,34 @@ button { font: inherit; cursor: pointer; }
 /* Barra del menú gris claro: el fondo blanco del logo se funde con el gris */
 .site-header .brand-image { background: transparent; }
 .site-header .brand-image img { mix-blend-mode: multiply; }
+
+/* ===== Menú en celular (botón ☰, creado por menu.js) ===== */
+.nav-toggle { display: none; }
+@media (max-width: 900px) {
+  .has-nav-toggle header > .wrap { justify-content: space-between; flex-wrap: wrap; gap: .75rem; }
+  .has-nav-toggle header > .wrap > .brand { left: 0; order: 0; margin-right: auto; }
+  .has-nav-toggle header .quote-btn { order: 1; }
+  .has-nav-toggle .nav-toggle { order: 2; display: inline-flex; align-items: center; gap: .5rem; min-height: 2.75rem; padding: .5rem .8rem; border: 1px solid #101725; border-radius: .35rem; background: transparent; color: #101725; font: inherit; font-weight: 700; cursor: pointer; }
+  .has-nav-toggle .nav-toggle:focus-visible { outline: 3px solid #886200; outline-offset: 3px; }
+  .nav-toggle__bars, .nav-toggle__bars::before, .nav-toggle__bars::after { display: block; width: 1.25rem; height: 2px; border-radius: 2px; background: currentColor; position: relative; transition: transform .2s, background .2s; }
+  .nav-toggle__bars::before, .nav-toggle__bars::after { content: ""; position: absolute; left: 0; }
+  .nav-toggle__bars::before { top: -6px; }
+  .nav-toggle__bars::after { top: 6px; }
+  .nav-toggle[aria-expanded="true"] .nav-toggle__bars { background: transparent; }
+  .nav-toggle[aria-expanded="true"] .nav-toggle__bars::before { transform: translateY(6px) rotate(45deg); }
+  .nav-toggle[aria-expanded="true"] .nav-toggle__bars::after { transform: translateY(-6px) rotate(-45deg); }
+  .has-nav-toggle header nav { display: none; order: 3; flex-basis: 100%; flex-direction: column; align-items: stretch; gap: 0; padding-top: .25rem; border-top: 1px solid #d8dfe6; }
+  .has-nav-toggle header nav.is-open { display: flex; }
+  .has-nav-toggle header nav > a, .has-nav-toggle header nav > details > summary { display: block; padding: .75rem .25rem; border-bottom: 1px solid #d8dfe6; }
+  .has-nav-toggle header nav .measurements-menu ul { position: static; width: auto; margin: .25rem 0 .5rem; }
+  .has-nav-toggle header nav > details > summary::after { content: "▾"; float: right; transition: transform .2s; }
+  .has-nav-toggle header nav > details[open] > summary::after { transform: rotate(180deg); }
+}
+@media (max-width: 420px) {
+  .has-nav-toggle .nav-toggle__text, .quote-btn__label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .has-nav-toggle header .brand-image { width: 150px; }
+}
+
+/* Ficha en escritorio: logo, menú y Cotización en una sola línea */
+.site-header > .wrap { width: min(1240px, calc(100% - 2.5rem)); }
+.quote-btn { white-space: nowrap; }

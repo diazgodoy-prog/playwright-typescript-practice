@@ -1,3 +1,36 @@
+// Menú en celular: botón ☰ que muestra u oculta la navegación (hasta 900 px de ancho).
+(() => {
+  const header = document.querySelector("header");
+  const nav = header && header.querySelector("nav");
+  if (!nav) return;
+  if (!nav.id) nav.id = "menu-principal";
+  const toggle = document.createElement("button");
+  toggle.type = "button";
+  toggle.className = "nav-toggle";
+  toggle.dataset.test = "nav-toggle";
+  toggle.setAttribute("aria-controls", nav.id);
+  toggle.innerHTML = '<span class="nav-toggle__bars" aria-hidden="true"></span><span class="nav-toggle__text">Menú</span>';
+  nav.before(toggle);
+  document.documentElement.classList.add("has-nav-toggle");
+
+  const setOpen = (open) => {
+    nav.classList.toggle("is-open", open);
+    toggle.setAttribute("aria-expanded", String(open));
+    toggle.setAttribute("aria-label", open ? "Cerrar menú" : "Abrir menú");
+  };
+  setOpen(false);
+  toggle.addEventListener("click", () => setOpen(!nav.classList.contains("is-open")));
+  nav.addEventListener("click", (event) => {
+    if (event.target.closest("a")) setOpen(false);
+  });
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && nav.classList.contains("is-open")) {
+      setOpen(false);
+      toggle.focus();
+    }
+  });
+})();
+
 const dropdowns = [...document.querySelectorAll("nav details.measurements-menu")];
 
 for (const dropdown of dropdowns) {

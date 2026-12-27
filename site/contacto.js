@@ -46,11 +46,17 @@ if (requestedSubject === "Arriendo de equipos" && requestedEquipment) {
   contactForm.elements.mensaje.value = "Equipo o accesorio: " + requestedEquipment.slice(0, 120) + "\n";
 }
 
-contactForm.addEventListener("submit", (event) => {
-  event.preventDefault();
-  const values = new FormData(contactForm);
-  const subject = values.get("asunto");
-  const body = [
+const WHATSAPP_NUMBER = "56987429762";
+const CONTACT_EMAIL = "contacto@astudilloingenieria.cl";
+const resultBox = document.getElementById("contact-result");
+const resultText = document.getElementById("contact-result-text");
+const copyButton = document.getElementById("copy-message");
+let lastMessage = "";
+
+function buildMessage(values) {
+  return [
+    "Hola, quiero cotizar: " + values.get("asunto"),
+    "",
     "Nombre: " + values.get("nombre"),
     "Correo: " + values.get("email"),
     "Teléfono: " + (values.get("telefono").trim() || "Sin indicar"),
@@ -58,11 +64,41 @@ contactForm.addEventListener("submit", (event) => {
     "Fecha preferida: " + ((values.get("fecha") || "").split("-").reverse().join("/") || "Sin preferencia"),
     "",
     values.get("mensaje")
-  ].join("\r\n");
-  window.location.href = "mailto:contacto@astudilloingenieria.cl?subject=" +
-    encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
+  ].join("\n");
+}
+
+contactForm.addEventListener("submit", (event) => {
+  event.preventDefault();
+  const values = new FormData(contactForm);
+  const channel = event.submitter && event.submitter.value === "correo" ? "correo" : "whatsapp";
+  lastMessage = buildMessage(values);
+
+  if (channel === "whatsapp") {
+    const url = "https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent(lastMessage);
+    const opened = window.open(url, "_blank");
+    if (opened) opened.opener = null;
+    else window.location.href = url;
+    resultText.textContent = "Abrimos WhatsApp con tu mensaje listo. Solo presiona enviar. Si no se abrió, copia el mensaje y envíalo al +56 9 8742 9762.";
+  } else {
+    window.location.href = "mailto:" + CONTACT_EMAIL + "?subject=" +
+      encodeURIComponent(values.get("asunto")) + "&body=" + encodeURIComponent(lastMessage.replace(/\n/g, "\r\n"));
+    resultText.textContent = "Abrimos tu aplicación de correo con el mensaje listo. Si no se abrió, copia el mensaje y envíalo a " + CONTACT_EMAIL + ".";
+  }
+  resultBox.hidden = false;
+  copyButton.textContent = "Copiar mensaje";
 });
 
-
-
-
+copyButton.addEventListener("click", async () => {
+  try {
+    await navigator.clipboard.writeText(lastMessage);
+    copyButton.textContent = "Mensaje copiado ✓";
+  } catch {
+    const area = document.createElement("textarea");
+    area.value = lastMessage;
+    document.body.append(area);
+    area.select();
+    document.execCommand("copy");
+    area.remove();
+    copyButton.textContent = "Mensaje copiado ✓";
+  }
+});
