@@ -1,8 +1,8 @@
 import { test, expect } from '@playwright/test';
 
-test.describe('SEO - página de arriendo', () => {
+test.describe('SEO - ficha Megger VLF', () => {
   test.beforeEach(async ({ page }) => {
-    await page.goto('/');
+    await page.goto('/megger-vlf-sinus-62kv.html');
   });
 
   test('título y descripción mencionan el equipo y Calama', async ({ page }) => {
@@ -15,7 +15,7 @@ test.describe('SEO - página de arriendo', () => {
   test('tiene un solo h1 y el contenido está en el HTML sin JavaScript', async ({ browser }) => {
     const context = await browser.newContext({ javaScriptEnabled: false });
     const page = await context.newPage();
-    await page.goto('/');
+    await page.goto('/megger-vlf-sinus-62kv.html');
     await expect(page.locator('h1')).toHaveCount(1);
     await expect(page.locator('h1')).toHaveText('Megger VLF Sinus 62kV + Tangente Delta');
     await expect(page.getByTestId('price-per-day')).toHaveText('$1.000.000');
@@ -39,7 +39,7 @@ test.describe('SEO - página de arriendo', () => {
   });
 
   test('vista previa para redes y canonical', async ({ page }) => {
-    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', 'https://astudilloingenieria.cl/');
+    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', 'https://astudilloingenieria.cl/megger-vlf-sinus-62kv.html');
     await expect(page.locator('meta[property="og:image"]')).toHaveAttribute('content', /og-image\.png$/);
   });
 

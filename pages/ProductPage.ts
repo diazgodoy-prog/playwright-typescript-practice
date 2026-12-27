@@ -52,7 +52,7 @@ export class ProductPage {
   }
 
   async goto() {
-    await this.page.goto('/');
+    await this.page.goto('/megger-vlf-sinus-62kv.html');
   }
 
   async setDays(days: number) {

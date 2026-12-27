@@ -1,15 +1,24 @@
-# Página de arriendo de equipos
+# Sitio web Astudillo Ingeniería
 
-Página de producto para arriendo de equipos (ejemplo: Megger VLF Sinus 62kV), hecha con HTML, CSS y JavaScript sin dependencias.
-Usa el diseño de astudilloingenieria.cl: logo (`logo-astudillo.jpg`), menús Proyectos y Mediciones con íconos (`iconos/`, `menu.js`), pie de página y botón de WhatsApp.
+Sitio estático (HTML, CSS y JavaScript sin dependencias) para https://astudilloingenieria.cl/.
 
-Los enlaces del menú a otras páginas (servicios, mediciones, nosotros, descargas) funcionarán cuando esas páginas se agreguen a `site/`.
+## Estructura
+
+- `index.html`: inicio.
+- `nosotros.html`, `servicios.html`, `servicio-*.html`: proyectos.
+- `mediciones.html` y páginas de cada medición (`ensayos-vlf.html`, `termografia.html`, …).
+- `arriendo.html`: catálogo de arriendo (buscador en `arriendo.js`).
+- `megger-vlf-sinus-62kv.html`: ficha del Megger VLF con galería, cálculo por días y cotización por WhatsApp (`app.js`, `styles.css`).
+- `contacto.html`: formulario que abre el correo (`contacto.js`, fechas en `disponibilidad.js`).
+- `descargas.html` y `entrega-*.html`: búsqueda de entregas de **prueba** con PDFs de muestra (`muestras/`).
+- `editar-disponibilidad.html`: herramienta interna para generar `disponibilidad.js` (no se indexa).
+- Estilos generales en `estilos.css`, menús en `menu.js`, íconos en `iconos/`.
 
 ## Ver la página
 
 ```bash
 npm start
-# abre http://localhost:3000
+# abre http://localhost:3000 (inicio) o http://localhost:3000/megger-vlf-sinus-62kv.html
 ```
 
 ## Qué incluye
