@@ -79,7 +79,7 @@ footer .wrap{padding-right:4.5rem}
 .contact-form button{border:0;font:inherit;font-weight:750;cursor:pointer}
 @media(max-width:730px){.contact-layout{grid-template-columns:1fr}}
 
-header{background:#fff;color:var(--ink);border-bottom:1px solid var(--line)}
+header{background:#f3f5f7;color:var(--ink);border-bottom:1px solid var(--line)}
 header nav a[aria-current="page"],header .measurements-menu summary.is-current{color:var(--ink);text-decoration:underline;text-decoration-color:#b17c00;text-decoration-thickness:2px}
 header .measurements-menu ul{color:#fff}
 header .measurements-menu summary:focus-visible{outline-color:#886200}
@@ -151,3 +151,7 @@ section h1.plans-title{font-size:clamp(1.875rem,4.5vw,3rem)}
 .contact-methods svg{width:1.2rem;height:1.2rem;color:#825e00;flex:none}
 .about-story p{max-width:75ch}
 .about-story h2{margin-top:1.6rem}
+
+/* Barra del menú gris claro: el fondo blanco del logo se funde con el gris */
+header .brand-image{background:transparent}
+header .brand-image img{mix-blend-mode:multiply}
