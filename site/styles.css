@@ -188,7 +188,7 @@ button { font: inherit; cursor: pointer; }
 .btn { border-radius: .35rem; font-weight: 750; }
 
 /* Encabezado */
-.site-header { position: relative; z-index: 30; background: #fff; color: var(--text); border-bottom: 1px solid var(--border); }
+.site-header { position: relative; z-index: 30; background: #f3f5f7; color: var(--text); border-bottom: 1px solid var(--border); }
 .site-header > .wrap { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; column-gap: 1.25rem; row-gap: .6rem; padding-block: 1.1rem; }
 .site-header nav { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: .6rem 1.25rem; }
 .site-header nav > a, .brand { text-decoration: none; font-weight: 650; }
@@ -238,3 +238,7 @@ button { font: inherit; cursor: pointer; }
 .whatsapp-float { position: fixed; z-index: 35; right: calc(1rem + env(safe-area-inset-right)); bottom: calc(1rem + env(safe-area-inset-bottom)); display: grid; place-items: center; width: 3.875rem; height: 3.875rem; border: 2px solid #fff; border-radius: 50%; background: var(--wa-green); color: #fff; text-decoration: none; box-shadow: 0 3px 14px #0005; }
 .whatsapp-float:hover { background: #065f35; }
 .whatsapp-glyph { display: block; width: 2rem; height: 2rem; flex: none; }
+
+/* Barra del menú gris claro: el fondo blanco del logo se funde con el gris */
+.site-header .brand-image { background: transparent; }
+.site-header .brand-image img { mix-blend-mode: multiply; }
