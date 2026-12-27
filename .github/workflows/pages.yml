@@ -26,7 +26,8 @@ jobs:
       - name: Preparar archivos públicos
         run: |
           mkdir public
-          cp site/*.html site/*.css site/*.js site/*.svg site/*.png site/robots.txt site/sitemap.xml public/
+          cp site/*.html site/*.css site/*.js site/*.svg site/*.png site/*.jpg site/robots.txt site/sitemap.xml public/
+          cp -r site/iconos public/
           rm -f public/server.js
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3

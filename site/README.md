@@ -1,6 +1,9 @@
 # Página de arriendo de equipos
 
 Página de producto para arriendo de equipos (ejemplo: Megger VLF Sinus 62kV), hecha con HTML, CSS y JavaScript sin dependencias.
+Usa el diseño de astudilloingenieria.cl: logo (`logo-astudillo.jpg`), menús Proyectos y Mediciones con íconos (`iconos/`, `menu.js`), pie de página y botón de WhatsApp.
+
+Los enlaces del menú a otras páginas (servicios, mediciones, nosotros, descargas) funcionarán cuando esas páginas se agreguen a `site/`.
 
 ## Ver la página
 
